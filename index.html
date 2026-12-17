@@ -63,6 +63,8 @@
     border-bottom:1px solid var(--line);
   }
   .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:18px;height:68px}
+  .nav-brand{flex:0 1 auto;min-width:0;display:block}
+  .nav-brand img{display:block;width:auto;height:48px;max-width:100%;object-fit:contain}
   .brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:-.01em;text-decoration:none}
   .brand .dot{width:30px;height:30px;border-radius:9px;background:var(--red);display:grid;place-items:center;color:#fff;font-size:15px;font-weight:900}
   .brand small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);line-height:1}
@@ -73,10 +75,17 @@
   .burger{display:none;background:none;border:0;font-size:24px;cursor:pointer;color:var(--ink)}
   .mobile-menu{display:none;flex-direction:column;gap:4px;padding:10px 24px 20px;border-top:1px solid var(--line)}
   .mobile-menu a{padding:11px 0;text-decoration:none;font-weight:700;border-bottom:1px solid var(--line)}
+  .mobile-menu a.menu-cta{padding:15px 28px;border-bottom:0;margin:6px 0 10px}
+  .menu-cta{display:none}
   @media(max-width:900px){
     .nav-links{display:none}
     .burger{display:block}
     .mobile-menu.open{display:flex}
+  }
+  /* phones: logo + CTA + burger don't fit on one row, so the CTA moves into the menu */
+  @media(max-width:560px){
+    .nav-cta{display:none}
+    .mobile-menu.open .menu-cta{display:flex}
   }
   footer{background:var(--ink);color:#fff}
   /* placeholders render safely */
@@ -306,22 +315,17 @@
     color:#fff;padding:clamp(64px,8vw,110px) 0;
   }
   .contact-inner{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,5vw,64px);align-items:start}
-  .mail-box{
+  .form-box{
     margin-top:30px;display:flex;flex-wrap:wrap;align-items:center;gap:14px;
     padding:22px 24px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);
   }
-  .mail-label{width:100%;font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.5)}
-  .mail{font-size:clamp(19px,2.4vw,27px);font-weight:900;color:var(--gold-soft);text-decoration:none;letter-spacing:-.01em;word-break:break-all}
-  .mail:hover{text-decoration:underline}
-  .copy-btn{
-    margin-left:auto;padding:10px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.35);
-    background:transparent;color:#fff;font-weight:700;font-size:13px;cursor:pointer;transition:all .18s ease;
-  }
-  .copy-btn:hover{background:#fff;color:var(--ink)}
-  .copy-btn.done{background:var(--teal);border-color:var(--teal);color:#fff}
-  .mail-note{margin-top:12px;font-size:13px;color:rgba(255,255,255,.5)}
+  .form-label{width:100%;font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+  .form-link{font-size:clamp(19px,2.4vw,27px);font-weight:900;color:var(--gold-soft);text-decoration:none;letter-spacing:-.01em}
+  .form-link:hover{text-decoration:underline}
+  .form-note{margin-top:12px;font-size:13px;color:rgba(255,255,255,.5)}
   .tmpl{padding:28px;border-radius:var(--radius);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14)}
   .tmpl h3{font-size:16px;font-weight:900;margin-bottom:14px}
+  .tmpl p{margin-top:14px;font-size:13.8px;color:rgba(255,255,255,.66);line-height:1.65}
   .tmpl pre{
     font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.95;
     color:rgba(255,255,255,.72);white-space:pre-wrap;word-break:break-word;
@@ -349,9 +353,8 @@
 
 <header class="nav">
   <div class="wrap nav-inner">
-    <a href="#top" class="brand">
-      <span class="dot">b</span>
-      <span>JBC Thailand Open<small>Junior Botball Challenge Asia</small></span>
+    <a href="#top" class="nav-brand">
+      <img src="images/jbc-logo-horizontal.png" width="1260" height="240" alt="Junior Botball Challenge Asia — Thailand Open">
     </a>
     <nav class="nav-links">
       <a href="#about">About</a>
@@ -365,6 +368,7 @@
     <button class="burger" id="burger" aria-label="Menu">☰</button>
   </div>
   <div class="mobile-menu" id="mobileMenu">
+    <a href="#contact" class="btn btn-primary menu-cta">Register Interest</a>
     <a href="#about">About</a>
     <a href="#levels">Levels</a>
     <a href="#recap">2026 Recap</a>
@@ -710,29 +714,27 @@
         <span class="eyebrow" style="color:var(--gold)">Get in touch</span>
         <h2 class="sec-title" style="color:#fff">Register your interest for 2027</h2>
         <p class="lede" style="color:rgba(255,255,255,.72)">
-          One email is enough to start. Tell us your school or club, your country, how many teams you
+          One short form is enough to start. Tell us your school or club, your country, how many teams you
           expect to bring and the ages of your students — we will reply with the invitation pack for
           Sunday 9 May 2027, and answer questions on entry, travel documents and preparation
           in the meantime.
         </p>
-        <div class="mail-box">
-          <span class="mail-label">Event enquiries</span>
-          <a class="mail" href="mailto:botball@itccc.org.cn?subject=JBC%20Thailand%20Open%202027%20%E2%80%94%20Registration%20of%20interest" target="_blank" rel="noopener noreferrer">botball@itccc.org.cn</a>
-          <button class="copy-btn" id="copyBtn" type="button">Copy email</button>
+        <div class="form-box">
+          <span class="form-label">Register your interest</span>
+          <a class="form-link" href="https://shuju.itccc.org.cn/f/M2jPe8" target="_blank" rel="noopener noreferrer">Registration form ↗</a>
         </div>
-        <p class="mail-note">International enquiries are answered in English.</p>
+        <p class="form-note">Opens in a new tab. International enquiries are answered in English.</p>
       </div>
       <div class="tmpl reveal">
-        <h3>Suggested enquiry template</h3>
-        <pre>School / club name:
-Country &amp; city:
-Contact person and role:
-Number of teams:
-Students' ages:
-Preferred division(s): Rookie / Advanced / Expert
-Prior Botball or robotics experience:
-Questions:</pre>
-        <a class="btn btn-primary" style="margin-top:20px;width:100%" href="mailto:botball@itccc.org.cn?subject=JBC%20Thailand%20Open%202027%20%E2%80%94%20Registration%20of%20interest&body=School%20%2F%20club%20name%3A%0ACountry%20%26%20city%3A%0AContact%20person%20and%20role%3A%0ANumber%20of%20teams%3A%0AStudents'%20ages%3A%0APreferred%20division(s)%3A%0APrior%20experience%3A%0AQuestions%3A%0A" target="_blank" rel="noopener noreferrer">Open a pre-filled email</a>
+        <h3>What the form asks for</h3>
+        <pre>Country or region
+School / organisation
+Your name
+Email
+Phone
+Note</pre>
+        <p>Use the note to tell us how many teams you expect to bring, your students' ages, your preferred division (Rookie / Advanced / Expert) and any questions.</p>
+        <a class="btn btn-primary" style="margin-top:20px;width:100%" href="https://shuju.itccc.org.cn/f/M2jPe8" target="_blank" rel="noopener noreferrer">Registration form ↗</a>
       </div>
     </div>
   </section>
@@ -762,7 +764,7 @@ Questions:</pre>
     </div>
     <div class="foot-col">
       <h4>Contact</h4>
-      <a href="mailto:botball@itccc.org.cn" target="_blank" rel="noopener noreferrer">botball@itccc.org.cn</a>
+      <a href="https://shuju.itccc.org.cn/f/M2jPe8" target="_blank" rel="noopener noreferrer">Registration form ↗</a>
       <span class="foot-note">Enquiries answered in English.</span>
     </div>
   </div>
@@ -790,32 +792,6 @@ Questions:</pre>
   }catch(e){
     document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});
     window.__observeReveals=function(){};
-  }
-
-  // copy email (no clipboard permission in sandbox -> fallback to execCommand)
-  var copyBtn=document.getElementById('copyBtn');
-  if(copyBtn){
-    copyBtn.addEventListener('click',function(){
-      var email='botball@itccc.org.cn';
-      var ok=false;
-      try{
-        var ta=document.createElement('textarea');
-        ta.value=email;
-        ta.setAttribute('readonly','');
-        ta.style.position='fixed';ta.style.top='-1000px';ta.style.opacity='0';
-        document.body.appendChild(ta);
-        ta.select();ta.setSelectionRange(0,email.length);
-        ok=document.execCommand('copy');
-        document.body.removeChild(ta);
-      }catch(err){ ok=false; }
-      if(!ok && navigator.clipboard && navigator.clipboard.writeText){
-        navigator.clipboard.writeText(email).catch(function(){});
-        ok=true;
-      }
-      copyBtn.textContent = ok ? 'Copied ✓' : 'botball@itccc.org.cn';
-      copyBtn.classList.toggle('done', ok);
-      setTimeout(function(){ copyBtn.textContent='Copy email'; copyBtn.classList.remove('done'); },2200);
-    });
   }
 })();
 </script>
